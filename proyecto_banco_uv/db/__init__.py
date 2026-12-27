@@ -1,0 +1,1 @@
+"""Paquete de persistencia para evitar ambigüedades y quede claro que db es un paquete tradicional."""

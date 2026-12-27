@@ -1,0 +1,29 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS clientes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    documento TEXT NOT NULL UNIQUE,
+    apellidos TEXT NOT NULL,
+    nombres TEXT NOT NULL,
+    correo TEXT NOT NULL,
+    creado_en TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cuentas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    numero_cuenta TEXT NOT NULL UNIQUE,
+    cliente_id INTEGER NOT NULL,
+    tipo TEXT NOT NULL CHECK (tipo IN ('AHORROS', 'CORRIENTE')),
+    saldo REAL NOT NULL DEFAULT 0.0,
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS movimientos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cuenta_id INTEGER NOT NULL,
+    tipo_mov TEXT NOT NULL CHECK (tipo_mov IN ('DEPOSITO', 'RETIRO')),
+    monto REAL NOT NULL CHECK (monto > 0),
+    saldo_despues REAL NOT NULL,
+    fecha TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (cuenta_id) REFERENCES cuentas(id) ON DELETE CASCADE
+);
